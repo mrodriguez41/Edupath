@@ -38,8 +38,8 @@ export default function AboutHero() {
         <div className="hero-image">
           <div className="hero-image-wrapper" aria-hidden="true">
             <img
-              src="https://res.cloudinary.com/demo/image/upload/v1/edupath/hero-image.jpg"
-              alt=""
+              src="/hero-image.png"
+              alt="EduPath - Plataforma educativa inclusiva"
               className="hero-img"
               loading="eager"
             />
