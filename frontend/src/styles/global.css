@@ -388,6 +388,46 @@
     }
   }
 
+  .navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 767px) {
+    .navbar-actions {
+      width: 100%;
+      justify-content: stretch;
+      margin-top: var(--spacing-4);
+      padding-top: var(--spacing-4);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .navbar-actions > * {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .navbar-actions .btn {
+      width: 100%;
+      justify-content: center;
+      padding: var(--spacing-3) var(--spacing-4);
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  /* Hide navbar on scroll down, show on scroll up */
+  .navbar.scrolled-down {
+    transform: translateY(-100%);
+    transition: transform var(--transition-normal) var(--ease-out);
+  }
+
+  .navbar.scrolled-up {
+    transform: translateY(0);
+    transition: transform var(--transition-normal) var(--ease-out);
+  }
+
   /* ==========================================================================
      CONTAINER Y LAYOUT
      ========================================================================== */

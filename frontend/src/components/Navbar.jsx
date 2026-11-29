@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useAuth } from '../context/AuthContext'
 
 const navLinks = [
@@ -15,6 +15,9 @@ export default function Navbar() {
   const isOnAdmin = location.pathname.startsWith('/admin') || location.pathname.startsWith('/mod') || location.pathname.startsWith('/gestion-videos')
   const { user, logout, isAdmin, isMod } = useAuth()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [scrollDirection, setScrollDirection] = useState('up')
+  const [lastScrollY, setLastScrollY] = useState(0)
+  const navbarRef = useRef(null)
 
   // No renderizar navbar en páginas de admin/mod (tienen su propio header)
   if (isOnAdmin) {
@@ -30,6 +33,22 @@ export default function Navbar() {
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
+
+  // Hide/show navbar on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        setScrollDirection('down')
+      } else if (currentScrollY < lastScrollY) {
+        setScrollDirection('up')
+      }
+      setLastScrollY(currentScrollY)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [lastScrollY])
 
   const scrollToSection = (e, href) => {
     if (isOnMain) return
@@ -54,7 +73,11 @@ export default function Navbar() {
   }
 
   return (
-    <header className="navbar" role="banner">
+    <header
+      ref={navbarRef}
+      className={`navbar ${scrollDirection === 'down' ? 'scrolled-down' : 'scrolled-up'}`}
+      role="banner"
+    >
       <div className="container navbar-inner">
         <Link to="/" className="navbar-brand" aria-label="EduPath - Inicio">
           <svg className="navbar-logo" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
