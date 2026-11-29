@@ -17,9 +17,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Cache buster -->
+    <meta name="build-time" content="202611280510" />
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.jsx?v=202611280510"></script>
+    <script>
+      // Auto-clear invalid tokens on load (cache buster for auth)
+      try {
+        const token = localStorage.getItem('edupath_token');
+        if (token) {
+          // Verificar si el token es válido (no expirado)
+          const payload = JSON.parse(atob(token.split('.')[1]));
+          if (payload.exp * 1000 < Date.now()) {
+            localStorage.removeItem('edupath_token');
+          }
+        }
+      } catch (e) {
+        localStorage.removeItem('edupath_token');
+      }
+    </script>
   </body>
 </html>

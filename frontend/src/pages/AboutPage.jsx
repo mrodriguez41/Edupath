@@ -1,4 +1,3 @@
-import Navbar from '../components/Navbar'
 import AboutHero from '../components/AboutHero'
 import MissionVision from '../components/MissionVision'
 import Values from '../components/Values'
@@ -10,8 +9,6 @@ export default function AboutPage() {
   return (
     <div className="about-page">
       <a href="#main-content" className="skip-link">Saltar al contenido principal</a>
-
-      <Navbar />
 
       <main id="main-content" role="main">
         <AboutHero />

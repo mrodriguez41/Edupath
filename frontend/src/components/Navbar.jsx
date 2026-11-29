@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
+import { useAuth } from '../context/AuthContext'
 
 const navLinks = [
   { href: '#proposito', label: 'Propósito' },
@@ -11,7 +12,14 @@ const navLinks = [
 export default function Navbar() {
   const location = useLocation()
   const isOnMain = location.pathname === '/main'
+  const isOnAdmin = location.pathname.startsWith('/admin') || location.pathname.startsWith('/mod') || location.pathname.startsWith('/gestion-videos')
+  const { user, logout, isAdmin, isMod } = useAuth()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  // No renderizar navbar en páginas de admin/mod (tienen su propio header)
+  if (isOnAdmin) {
+    return null
+  }
 
   useEffect(() => {
     const handleResize = () => {
@@ -38,6 +46,11 @@ export default function Navbar() {
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
+  }
+
+  const handleLogout = () => {
+    logout()
+    setIsMenuOpen(false)
   }
 
   return (
@@ -92,15 +105,50 @@ export default function Navbar() {
               </svg>
               Volver a Sobre Nosotros
             </Link>
+          ) : user ? (
+            <>
+              {(isAdmin || isMod) && (
+                <>
+                  <Link to={isAdmin ? '/admin' : '/mod'} className="btn btn-outline">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    {isAdmin ? 'Panel Admin' : 'Panel Moderación'}
+                  </Link>
+                  <Link to="/gestion-videos" className="btn btn-outline">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <polygon points="23 7 16 12 23 17 23 7" />
+                      <rect x="1" y="5" width="15" height="14" rx="2" />
+                      <path d="M16 9l5 5-5 5" />
+                    </svg>
+                    Gestión de Videos
+                  </Link>
+                </>
+              )}
+              <button className="btn btn-secondary" onClick={handleLogout}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                Cerrar Sesión
+              </button>
+            </>
           ) : (
-            <Link to="/main" className="btn btn-primary btn-lg">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-                <line x1="12" y1="22.08" x2="12" y2="12" />
-              </svg>
-              Ir a los Cursos
-            </Link>
+            <>
+              <Link to="/login" className="btn btn-outline">
+                Iniciar Sesión
+              </Link>
+              <Link to="/register" className="btn btn-primary btn-lg">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="8.5" cy="7" r="4" />
+                  <line x1="20" y1="8" x2="20" y2="14" />
+                  <line x1="23" y1="11" x2="17" y2="11" />
+                </svg>
+                Regístrate
+              </Link>
+            </>
           )}
         </div>
       </div>
