@@ -23,6 +23,7 @@ LOCALHOST_ORIGIN = "http://localhost:5174"
 
 origins = [
     VERCEL_ORIGIN,
+    "https://edupathh.vercel.app",  # URL real de Vercel (con doble h)
     LOCALHOST_ORIGIN,
     "http://localhost:3000",
     "http://localhost:5173",
