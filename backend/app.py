@@ -35,7 +35,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"],
     allow_headers=["*"],
 )
 
@@ -47,6 +47,7 @@ app.include_router(videos_router)
 
 
 @app.get("/api/status", tags=["Health"])
+@app.head("/api/status", tags=["Health"])
 async def health_check():
     """Endpoint de estado para verificar que la API está funcionando."""
     return {
@@ -56,6 +57,13 @@ async def health_check():
         "timestamp": datetime.utcnow().isoformat() + "Z",
         "environment": os.getenv("ENVIRONMENT", "development"),
     }
+
+
+@app.head("/api/ping", tags=["Health"])
+@app.get("/api/ping", tags=["Health"])
+async def ping():
+    """Endpoint ligero para uptime monitoring (UptimeRobot, etc.)."""
+    return {"status": "ok"}
 
 
 @app.get("/api/info", tags=["Info"])
