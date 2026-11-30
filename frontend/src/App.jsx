@@ -1,4 +1,4 @@
-import { Routes, Route, Outlet } from 'react-router-dom'
+import { Routes, Route, Outlet, Navigate, useNavigate, useLocation } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import Navbar from './components/Navbar'
@@ -11,6 +11,7 @@ import ModDashboard from './pages/ModDashboard'
 import VideoManagement from './pages/VideoManagement'
 import CoursesPage from './pages/CoursesPage'
 import VideoDetailPage from './pages/VideoDetailPage'
+import React from 'react'
 
 function PublicLayout() {
   return (
@@ -19,6 +20,23 @@ function PublicLayout() {
       <Outlet />
     </>
   )
+}
+
+// Fallback route: redirect to previous page or home on 404
+function NotFoundFallback() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  
+  // Try to go back to previous page, fallback to home
+  React.useEffect(() => {
+    if (window.history.length > 1) {
+      navigate(-1, { replace: true })
+    } else {
+      navigate('/', { replace: true })
+    }
+  }, [navigate])
+  
+  return null
 }
 
 function App() {
@@ -57,6 +75,8 @@ function App() {
             </ProtectedRoute>
           }
         />
+        {/* Catch-all: redirect to previous page or home on 404 */}
+        <Route path="*" element={<NotFoundFallback />} />
       </Routes>
     </AuthProvider>
   )
