@@ -388,6 +388,12 @@
     background: var(--bg-subtle);
   }
 
+@media (min-width: 768px) {
+    .navbar-actions .btn[style*="display: none"] {
+      display: inline-flex !important;
+    }
+  }
+
   @media (min-width: 768px) {
     .navbar-toggle {
       display: none;
