@@ -10,6 +10,8 @@ from typing import Optional, List
 
 from models import User, UserRole, Video
 from auth import get_current_user, require_roles
+from database import get_videos_collection, get_users_collection
+from bson import ObjectId
 
 load_dotenv()
 
@@ -41,6 +43,7 @@ class VideoResponse(BaseModel):
     category: str
     academic_level: str
     created_by: str
+    created_by_name: Optional[str] = None
     created_at: Optional[str] = None
 
 
@@ -64,7 +67,21 @@ async def list_videos(
     academic_level: Optional[str] = Query(None, description="Filtrar por nivel académico"),
 ):
     videos = Video.find_all(category=category, academic_level=academic_level)
-    return [v.to_dict() for v in videos]
+    video_dicts = [v.to_dict() for v in videos]
+    
+    # Fetch user names for each video
+    users_collection = get_users_collection()
+    user_ids = list(set(v["created_by"] for v in video_dicts if v.get("created_by")))
+    users = {}
+    if user_ids:
+        user_docs = users_collection.find({"_id": {"$in": [ObjectId(uid) for uid in user_ids]}})
+        for u in user_docs:
+            users[str(u["_id"])] = u.get("full_name", "Usuario desconocido")
+    
+    for v in video_dicts:
+        v["created_by_name"] = users.get(v["created_by"], "Usuario desconocido")
+    
+    return video_dicts
 
 
 @router.get("/metadata", response_model=VideoMetadataResponse)
@@ -115,7 +132,9 @@ async def create_video(
         created_by=current_user.id,
     )
     video.save()
-    return video.to_dict()
+    video_dict = video.to_dict()
+    video_dict["created_by_name"] = current_user.full_name
+    return video_dict
 
 
 @router.delete("/{video_id}", status_code=status.HTTP_204_NO_CONTENT)
