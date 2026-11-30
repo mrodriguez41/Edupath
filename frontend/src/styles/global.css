@@ -280,6 +280,12 @@
     gap: var(--spacing-4);
   }
 
+  @media (max-width: 767px) {
+    .navbar-inner {
+      gap: var(--spacing-2);
+    }
+  }
+
   .navbar-brand,
   .footer-logo {
     display: inline-flex;
@@ -412,7 +418,7 @@
     .navbar-actions .btn {
       width: 100%;
       justify-content: center;
-      padding: var(--spacing-2) var(--spacing-3);
+      padding: var(--spacing-2) var(--spacing-2);
       font-size: var(--font-size-sm);
       min-height: 40px;
       white-space: nowrap;
