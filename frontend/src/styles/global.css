@@ -414,11 +414,10 @@
       justify-content: center;
       padding: var(--spacing-2) var(--spacing-3);
       font-size: var(--font-size-sm);
-      white-space: normal;
-      word-break: break-word;
-      line-height: 1.25;
-      text-align: center;
       min-height: 40px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .navbar-actions .btn svg {
@@ -491,16 +490,14 @@
 
 @media (max-width: 480px) {
     .btn {
-      white-space: normal;
-      word-break: break-word;
-      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       padding: var(--spacing-2) var(--spacing-3);
       font-size: var(--font-size-sm);
       min-height: 40px;
     }
   }
-
-  .btn:disabled,
   .btn[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
