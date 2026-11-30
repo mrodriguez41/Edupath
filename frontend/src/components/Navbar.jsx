@@ -84,7 +84,7 @@ export default function Navbar() {
             <rect width="48" height="48" rx="12" fill="currentColor" />
             <path d="M14 24L21 31L34 17" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span className="navbar-title">EduPath</span>
+          <span className="navbar-title">InfiniMath</span>
         </Link>
 
         <button
