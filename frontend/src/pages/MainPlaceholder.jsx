@@ -112,7 +112,7 @@ export default function MainPlaceholder() {
         <section className="main-hero" aria-labelledby="main-title">
           <div className="container">
             <header className="main-hero-header">
-              <h1 id="main-title">Plataforma de Cursos EduPath</h1>
+              <h1 id="main-title">InfiniMath</h1>
               <p className="main-hero-description">
                 Accede a nuestros cursos en video organizados por <strong>categoría</strong> y <strong>nivel académico</strong>
                 con accesibilidad universal: interpretación en <strong>Lengua de Señas Mexicana (LSM)</strong>,
