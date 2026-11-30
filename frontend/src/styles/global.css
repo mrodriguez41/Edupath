@@ -412,16 +412,19 @@
     .navbar-actions .btn {
       width: 100%;
       justify-content: center;
-      padding: var(--spacing-3) var(--spacing-4);
+      padding: var(--spacing-2) var(--spacing-3);
       font-size: var(--font-size-sm);
       white-space: normal;
       word-break: break-word;
-      line-height: 1.3;
+      line-height: 1.25;
       text-align: center;
+      min-height: 40px;
     }
 
     .navbar-actions .btn svg {
       flex-shrink: 0;
+      width: 16px;
+      height: 16px;
     }
   }
 
@@ -486,13 +489,14 @@
       transform var(--transition-fast);
   }
 
-  @media (max-width: 480px) {
+@media (max-width: 480px) {
     .btn {
       white-space: normal;
       word-break: break-word;
-      line-height: 1.3;
-      padding: var(--spacing-3) var(--spacing-4);
+      line-height: 1.25;
+      padding: var(--spacing-2) var(--spacing-3);
       font-size: var(--font-size-sm);
+      min-height: 40px;
     }
   }
 
